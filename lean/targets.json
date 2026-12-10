@@ -24,6 +24,30 @@
           "value": "若该不等式成立，动态生成的纠缠与计量灵敏度之间的这一关系即可从纯态无损情形推广到相同振幅阻尼下的任意初始探针。"
         }
       },
+      "review": {
+        "boundary_cases": "The initial time is used to set the initial datum. Rates and observation times of zero lie outside the comparison. Pure and rank-deficient initial matrices are allowed. At a nondifferentiable concurrence point the local C² hypothesis fails. If the SLD is nonunique, changes on the zero-eigenvalue block of the state have no effect on the trace.",
+        "correspondence": {
+          "conclusion": "For every admissible tuple, the negative second coupling derivative of concurrence is at most the real trace of the state times the square of the Hermitian SLD. The sign and order are the ones in Eq. (7) and the §IV.B conjecture.",
+          "correspondence": "Target.lean lines 7–68 implement the README definitions. Its lines 73–80 bind the density, damping, observation time, trajectories, real coupling and Hermitian SLD, then compare the signed scalar derivative and real trace in the frozen display.",
+          "definitions": "The target uses the same initial density at every coupling, the exchange Hamiltonian of Eq. (21) at unit coefficient and Eq. (41) with the two Appendix B jumps. Section II gives spin-flip concurrence, signed coupling curvature, and SLD quantum Fisher information.",
+          "hypotheses": "The initial matrix is positive semidefinite of trace one, the shared rate and observation time are positive, and the entrywise trajectory equation uses the common initial state. At the observation coupling the concurrence is locally C² and the comparison is conditional on a Hermitian solution of the SLD equation.",
+          "reviewer": "site-review-lvTHw4K0drBOvI77HBFlyWF__9mqp2G4FS4eWIgM0_8",
+          "scope": "The target records the universal inequality component of §IV.B for the literal Eq. (41) and Appendix B model. The phrase “with equality at specific points” accompanies equality examples in Eqs. (44), (48)–(49) without specifying a separate universal saturation condition. The all-probe comparison is the claim refuted by TrureTuring.",
+          "source_statement": "The last paragraph of §IV.B on p. 9 of arXiv:2504.13729v4 conjectures CoE ≤ QFI in all cases with decay. The frozen README fixes the universal comparison for the two-qubit GKSL model specified in §IV."
+        },
+        "dependencies": "The target imports Mathlib for matrices, polynomial roots and real differentiation. The source uses Eq. (21), Eq. (41), Appendix B, and Section II including Eqs. (3) and (7). The separate solution imports the fixed TrureTuring file and refers to its claim and result.",
+        "domains": "The matrices have complex entries and rows and columns indexed by two bits. The coupling and time coordinates are real. The derivative in time is expressed entrywise on the real line and the physical observations use positive time. A constant finite-dimensional linear generator admits an extension of the evolution to real time.",
+        "evidence": {
+          "audit_sha256": "4b9f61e21f02fed9f93526fa64b1017bcc14545a726018921c167cc06067cbba",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c32e99caf446608aa5fd3e847cebd64bdc37910911568aa656691ec386b4b2fa"
+        },
+        "nonvacuity": "The pinned TrureTuring result exhibits a smooth case with initial matrix diag(1,11,3,1)/16, rate log 2, time 1, and coupling π/4, together with an admissible Hermitian SLD. That instance has signed curvature 1 and SLD QFI 8/15.",
+        "preparer": "site-publication-50a91a4e9db3fe880c277a3ac8df5701c43333bc",
+        "reviewer": "site-review-lvTHw4K0drBOvI77HBFlyWF__9mqp2G4FS4eWIgM0_8",
+        "source_sha256": "664e9e0c9216a935077ff28b64224e7d7c3ba4dbecf2f3e3a12d92fada8a1675",
+        "target_digest": "a505cf3ddccb705cfbf02632bc7579cd910fe46c51b5f79cd09f948a3cae4bf9"
+      },
       "source": {
         "authors": [
           "Zain H. Saleem",
@@ -40,7 +64,7 @@
         "revision": "50a91a4e9db3fe880c277a3ac8df5701c43333bc",
         "sha256": "664e9e0c9216a935077ff28b64224e7d7c3ba4dbecf2f3e3a12d92fada8a1675"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a505cf3ddccb705cfbf02632bc7579cd910fe46c51b5f79cd09f948a3cae4bf9"
     }
   }
