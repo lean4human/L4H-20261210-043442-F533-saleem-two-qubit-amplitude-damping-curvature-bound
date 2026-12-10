@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Positive semidefiniteness admits pure, mixed and singular states. Trace one rules out the zero matrix as an initial state.",
+      "clause": "initial-density",
+      "conclusion": "An admissible initial density supplies a probe for the comparison once the rate, time, trajectory, regularity and SLD hypotheses are met.",
+      "definitions": "The two Fin 2 factors encode the computational order 00, 01, 10, 11. The matrix predicate requires positive semidefiniteness and trace one.",
+      "dependencies": "The predicate uses Mathlib matrix positivity and trace. Section II treats density matrices and §III introduces mixed probes in the wider lossy setting.",
+      "hypotheses": "The density condition is imposed on the common initial datum. The initial equality in IsTrajectory enforces its independence of the estimated coupling.",
+      "nonvacuity": "The pinned witness uses the positive diagonal entries 1/16, 11/16, 3/16 and 1/16, which sum to one.",
+      "quantifiers": "The outer quantifier ranges over all two-qubit matrices subject to IsDensity, and the trajectory is initialized with one such matrix for every real coupling.",
+      "scope_and_credit": "The arbitrary coupling-independent initial probe is the scope recorded for the §IV.B conjecture by the fixed TrureTuring preregistration and archive.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The value at time zero sets the state. For each g the constant finite-dimensional linear generator yields an all-real-time analytic extension for the displayed trajectory condition.",
+      "clause": "trajectory",
+      "conclusion": "The HasDerivAt value is the matching entry of the GKSL generator evaluated on the current state, giving the component form of Eq. (41).",
+      "definitions": "IsTrajectory conjoins equality to the common initial matrix at zero time and HasDerivAt for each complex matrix entry with respect to real time.",
+      "dependencies": "The trajectory predicate depends on the exchange Hamiltonian, the two embedded jumps and Mathlib real-time differentiation for complex entries.",
+      "hypotheses": "Each trajectory is checked for the chosen common rate and state, and the target draws its observation at strictly positive time.",
+      "nonvacuity": "The fixed refutation provides an explicit family and proves its entrywise trajectory equations at the positive rate used in result.",
+      "quantifiers": "The universal family has real coupling and time arguments. The derivative equation covers every real g, real t, and pair of basis indices.",
+      "scope_and_credit": "This is the entrywise formulation of Saleem et al.’s Eq. (41) with the README’s common initial datum and real-line time convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero coupling the Hamiltonian vanishes, and a negative real coupling reverses the sign of both off-diagonal entries.",
+      "clause": "exchange-hamiltonian",
+      "conclusion": "The resulting matrix exchanges 01 with 10 and its commutator with the trajectory state supplies the Hamiltonian part of the derivative.",
+      "definitions": "The displayed two ket-bra terms give the two nonzero matrix positions in hamiltonian, each with entry g cast to complex scalars.",
+      "dependencies": "Eq. (21) supplies the flip-flop operator and the opening of §IV specializes η_xy to one. The Lean encoding uses the two bit indices.",
+      "hypotheses": "The exchange coefficient is fixed to one in §IV, and the computational basis matches the basis in the two-qubit jump definitions.",
+      "nonvacuity": "The witness uses g = π/4, a real coupling at which the exchange entries are nonzero and the concurrence is smooth.",
+      "quantifiers": "At every real g the target uses the same exchange rule on both ordered pairs of basis vectors in the one-excitation block.",
+      "scope_and_credit": "This is the exchange model selected by Saleem et al. for Eq. (41), with the fixed unit coefficient used in both bilingual displays.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Each local jump sends |0⟩ to |1⟩ and annihilates |1⟩, so the product ground state |11⟩ is stationary for these jumps.",
+      "clause": "amplitude-damping-jumps",
+      "conclusion": "The generator uses these two tensor-factor jumps under the common damping rate of the source model.",
+      "definitions": "The matrix with sole unit entry at row 1 and column 0 represents |1⟩⟨0|. The two Kronecker products place it on the first and second factor.",
+      "dependencies": "Appendix B gives (σ_x − iσ_y)/2 and states the ground-state convention. Matrix.kroneckerMap and the identity give the two embeddings.",
+      "hypotheses": "Appendix B uses the Pauli basis in which the Hamiltonian has its stated form and names |1⟩ as the ground state on p. 12.",
+      "nonvacuity": "The pinned reference uses the same single-entry jump in the trajectory for its mixed-state witness.",
+      "quantifiers": "Both single-qubit jumps are fixed across every coupling, initial state and observation, with one embedded jump on each tensor factor.",
+      "scope_and_credit": "The frozen convention follows Appendix B literally. The worked example places the decayed population in the first basis slot. Swapping both local bit labels interchanges the jump directions, preserves the exchange Hamiltonian, and transports the all-probe comparison.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The target compares only positive rates and positive observation times. At g = 0 the same generator still includes both dissipative contributions.",
+      "clause": "gksl-generator",
+      "conclusion": "The resulting four-by-four matrix is exactly the right side of the differential equation checked by IsTrajectory entry by entry.",
+      "definitions": "The dissipator subtracts half of the anticommutator with J†J from JAJ†. The generator adds the two dissipators to the commutator multiplied by −i.",
+      "dependencies": "Eq. (41) and its following lines supply the rate and dissipator. Matrix multiplication, conjugate transpose and complex scalar multiplication implement them.",
+      "hypotheses": "The rate is common to both local jump terms, and the generator uses the fixed exchange Hamiltonian and literal Appendix B operators.",
+      "nonvacuity": "The fixed refutation instantiates this generator at log 2 and supplies the associated trajectory required by the universal antecedent.",
+      "quantifiers": "The generator acts on the trajectory at every real coupling and time, using the same positive damping rate for both factors.",
+      "scope_and_credit": "The generator is the particular identical amplitude-damping model of §IV. Other channels in the conclusion of the paper are separate research directions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated and zero roots remain in the four-element multiset. The maximum with zero can cause a kink, and the local C² premise controls where curvature is compared.",
+      "clause": "wootters-concurrence",
+      "conclusion": "The formula takes the positive part of the largest square root minus the other three, giving the concurrence used in the coupling derivative.",
+      "definitions": "sigmaYY forms the Pauli-y tensor square. The spin-flip product uses entrywise star, and the characteristic-polynomial roots yield the four decreasing nonnegative square roots with multiplicity.",
+      "dependencies": "Section II, p. 3, defines the same spin-flip product and sorted roots. Lean uses complex characteristic polynomial roots and Real.sqrt of their real parts.",
+      "hypotheses": "The spectral interpretation applies to a density matrix, as given by the positive-time GKSL evolution from a positive trace-one datum.",
+      "nonvacuity": "The pinned witness is on a smooth positive branch of this concurrence near π/4, as recorded in concurrence_smooth and curvature.",
+      "quantifiers": "At every tested coupling the entire two-qubit state is the input to the same real-valued concurrence function evaluated at the chosen time.",
+      "scope_and_credit": "Wootters concurrence is credited to the work cited as reference 17 by Saleem et al. It is the entanglement measure used in their Eq. (7).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero damping and zero observation time fall outside this target. Concurrence cusps are excluded by regularity, while zero coupling is eligible if smooth.",
+      "clause": "positive-time-smooth-coupling",
+      "conclusion": "The smoothness premise licenses the iterated scalar derivative used for the signed curvature at the observation coupling.",
+      "definitions": "ContDiffAt ℝ 2 acts on the real function taking a coupling g′ to the concurrence at the already chosen time t.",
+      "dependencies": "Eq. (7) supplies the scalar second derivative, and the noisy example around Eq. (44) explicitly excludes singular points. Lean uses Mathlib ContDiffAt.",
+      "hypotheses": "The common damping rate and observation time are strictly positive. The comparison assumes twice continuous differentiability on a neighborhood of g.",
+      "nonvacuity": "In the pinned result the positive rate is log 2 and time is 1. The theorem concurrence_smooth establishes the neighborhood condition at π/4.",
+      "quantifiers": "For every allowed initial density, rate, observation time and trajectory, the target compares all real g at which its local smoothness premise holds.",
+      "scope_and_credit": "Local C² is the precise smooth-point restriction recorded in the formalization of the §IV.B comparison. The pinned witness satisfies this restriction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At singular states, two solutions can differ on the kernel block. In a state eigenbasis, their difference has entries only when both eigenvalues vanish, leaving the QFI invariant.",
+      "clause": "symmetric-logarithmic-derivative",
+      "conclusion": "For each such L the target uses the real trace of ρL², the real-valued SLD quantum Fisher information in Section II.",
+      "definitions": "The derivative is entrywise with respect to the coupling at fixed time. The defining equation is the Hermitian anticommutator (ρL + Lρ)/2.",
+      "dependencies": "Section II, p. 2 after Eq. (3), and §III.A.2, Eq. (19), give the SLD equation and handle the zero-eigenvalue denominators.",
+      "hypotheses": "The trajectory, observation time and common rate are fixed for the derivative in g. The selected matrix L must be Hermitian and solve the SLD equation.",
+      "nonvacuity": "The fixed witness supplies a Hermitian SLD satisfying the defining equation, and its trace expression is explicitly evaluated in qfi_point.",
+      "quantifiers": "The target quantifies over every complex four-by-four L at the chosen g and t, and applies the inequality whenever that L satisfies IsSLD.",
+      "scope_and_credit": "The SLD and its trace formula are source definitions used in the authorial conjecture. The particular witness SLD is supplied by the pinned TrureTuring proof.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality is admitted by the weak inequality. The two worked probe families exhibit saturation at particular points, and the target compares only smooth points.",
+      "clause": "signed-curvature-bound",
+      "conclusion": "The signed curvature is on the left of a weak less-than-or-equal sign and the SLD QFI is on the right. The cited result establishes the negation of this universal statement.",
+      "definitions": "The unary minus on the iterated derivative implements Eq. (7). The trace of ρ multiplied by L twice, followed by the real part, implements the displayed QFI.",
+      "dependencies": "Equation (7) fixes the curvature sign, the paragraph after Eq. (3) gives the QFI trace, and the last paragraph of §IV.B on p. 9 fixes the comparison direction.",
+      "hypotheses": "An initial density, positive rate and time, the stated trajectory, local C² concurrence, and the pointwise SLD equation precede the comparison.",
+      "nonvacuity": "At the recorded mixed-state point the left and right sides evaluate to 1 and 8/15 respectively, violating the claimed weak inequality.",
+      "quantifiers": "The inequality follows the universal binders for the trajectory and smooth coupling and is required for each Hermitian SLD satisfying its defining equation.",
+      "scope_and_credit": "Saleem et al. propose the universal bound and show saturation for particular probes. TrureTuring result refutes the frozen universal bound at a smooth point.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c32e99caf446608aa5fd3e847cebd64bdc37910911568aa656691ec386b4b2fa",
+  "repository": "lean4human/L4H-20261210-043442-F533-saleem-two-qubit-amplitude-damping-curvature-bound",
+  "reviewer_operation": "site-review-lvTHw4K0drBOvI77HBFlyWF__9mqp2G4FS4eWIgM0_8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The nine clauses cover the common initial density, real entrywise evolution, exchange Hamiltonian, both local jumps, the common-rate dissipator, Wootters concurrence, the positive observation and local differentiability conditions, the Hermitian SLD, and the final signed comparison. Every excerpt appears in the README at the frozen source commit and every Lean fragment appears in the file bound by targetDigest. The paper locations are §II, Eq. (21), Eq. (41), the last paragraph of §IV.B on p. 9, and Appendix B. The specific equality behavior in the two examples supplies context for the universal inequality component registered here.",
+  "source_digest": "664e9e0c9216a935077ff28b64224e7d7c3ba4dbecf2f3e3a12d92fada8a1675",
+  "target_id": "proposition"
+}

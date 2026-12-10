@@ -1,0 +1,129 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Use the ordered computational basis $|00\\rangle,|01\\rangle,|10\\rangle,|11\\rangle$. The initial matrix $\\rho_g(0)=\\rho_0$ is positive semidefinite with trace one and may be mixed.",
+      "id": "initial-density",
+      "lean_fragment": "def SaleemNoisyCurvature.IsDensity (ρ : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ) : Prop :=\n  ρ.PosSemidef ∧ ρ.trace = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The initial matrix $\\rho_g(0)=\\rho_0$ is positive semidefinite with trace one and may be mixed. The time equation is imposed entry by entry for all real $g$ and $t$ along the trajectory. The observation is at positive time.",
+      "id": "trajectory",
+      "lean_fragment": "def SaleemNoisyCurvature.IsTrajectory\n    (ρ₀ : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ) (κ : ℝ)\n    (ρ : ℝ → ℝ → Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ) : Prop :=\n  (∀ g, ρ g 0 = ρ₀) ∧\n    ∀ g t a b, HasDerivAt (fun s => ρ g s a b)\n      (SaleemNoisyCurvature.generator g κ (ρ g t) a b) t",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\begin{aligned}\nH_g &= g\\bigl(|01\\rangle\\langle10|+|10\\rangle\\langle01|\\bigr),\\\\",
+      "id": "exchange-hamiltonian",
+      "lean_fragment": "noncomputable def SaleemNoisyCurvature.hamiltonian (g : ℝ) :\n    Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ :=\n  fun a b =>\n    if (a = (0, 1) ∧ b = (1, 0)) ∨ (a = (1, 0) ∧ b = (0, 1)) then (g : ℂ) else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\sigma_- &= (\\sigma_x-i\\sigma_y)/2=|1\\rangle\\langle0|,\\\\\nJ_1 &= \\sigma_-\\otimes I_2,\\qquad J_2=I_2\\otimes\\sigma_-,\\\\",
+      "id": "amplitude-damping-jumps",
+      "lean_fragment": "noncomputable def SaleemNoisyCurvature.sigmaMinus : Matrix (Fin 2) (Fin 2) ℂ :=\n  !![0, 0; 1, 0]\n\nnoncomputable def SaleemNoisyCurvature.jump1 : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ :=\n  Matrix.kroneckerMap (· * ·) SaleemNoisyCurvature.sigmaMinus (1 : Matrix (Fin 2) (Fin 2) ℂ)\n\nnoncomputable def SaleemNoisyCurvature.jump2 : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ :=\n  Matrix.kroneckerMap (· * ·) (1 : Matrix (Fin 2) (Fin 2) ℂ) SaleemNoisyCurvature.sigmaMinus",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\mathcal D[J](A)&=JAJ^\\dagger-\\tfrac12(J^\\dagger JA+AJ^\\dagger J),\\\\\n\\partial_t\\rho_g(t)&=-i[H_g,\\rho_g(t)]+\\kappa\\bigl(\\mathcal D[J_1](\\rho_g(t))+\\mathcal D[J_2](\\rho_g(t))\\bigr).",
+      "id": "gksl-generator",
+      "lean_fragment": "noncomputable def SaleemNoisyCurvature.dissipator\n    (O ρ : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ) :\n    Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ :=\n  O * ρ * Oᴴ - (1 / 2 : ℂ) • (Oᴴ * O * ρ + ρ * (Oᴴ * O))\n\n/-- The GKSL generator of Eq. (41) with identical damping on the two qubits. -/\nnoncomputable def SaleemNoisyCurvature.generator (g κ : ℝ)\n    (ρ : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ) :\n    Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ :=\n  (-I) • (SaleemNoisyCurvature.hamiltonian g * ρ - ρ * SaleemNoisyCurvature.hamiltonian g) +\n    (κ : ℂ) • (SaleemNoisyCurvature.dissipator SaleemNoisyCurvature.jump1 ρ +\n      SaleemNoisyCurvature.dissipator SaleemNoisyCurvature.jump2 ρ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a density matrix $A$, put $S=\\sigma_y\\otimes\\sigma_y$ and let $\\lambda_1\\ge\\lambda_2\\ge\\lambda_3\\ge\\lambda_4$ be the nonnegative square roots of the eigenvalues of $AS\\overline{A}S$, counted with multiplicity. The bar denotes entrywise conjugation. Then $C(A)=\\max(0,\\lambda_1-\\lambda_2-\\lambda_3-\\lambda_4)$.",
+      "id": "wootters-concurrence",
+      "lean_fragment": "noncomputable def SaleemNoisyCurvature.sigmaYY : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ :=\n  Matrix.kroneckerMap (· * ·) (!![0, -I; I, 0] : Matrix (Fin 2) (Fin 2) ℂ) !![0, -I; I, 0]\n\n/-- Wootters concurrence using the spin-flip product, with roots counted with multiplicity. -/\nnoncomputable def SaleemNoisyCurvature.concurrence\n    (ρ : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ) : ℝ :=\n  let eigenvalueRoots :=\n    ((ρ * SaleemNoisyCurvature.sigmaYY * ρ.map star *\n      SaleemNoisyCurvature.sigmaYY).charpoly.roots.map (fun z => Real.sqrt z.re)).sort (· ≥ ·)\n  max 0 (eigenvalueRoots.getD 0 0 - eigenvalueRoots.getD 1 0 -\n    eigenvalueRoots.getD 2 0 - eigenvalueRoots.getD 3 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For any common damping rate $\\kappa>0$, let $\\rho_g(t)$ evolve from $\\rho_0$ by Eq. (41) with the flip-flop Hamiltonian of Eq. (21) at $\\eta_{xy}=1$ and the jump operators in Appendix B.\n\nFor every $t>0$ and every $g\\in\\mathbb{R}$ at which $g'\\mapsto C(\\rho_{g'}(t))$ is twice continuously differentiable on some neighborhood of that coupling, does the signed curvature of entanglement satisfy",
+      "id": "positive-time-smooth-coupling",
+      "lean_fragment": "  ∀ (ρ₀ : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ) (κ t : ℝ)\n    (ρ : ℝ → ℝ → Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ),\n    IsDensity ρ₀ → 0 < κ → 0 < t → IsTrajectory ρ₀ κ ρ →\n      ∀ g : ℝ, ContDiffAt ℝ 2 (fun g' => concurrence (ρ g' t)) g →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For an SLD take $L=L^\\dagger$ with $\\partial_g\\rho_g(t)=(\\rho_g(t)L+L\\rho_g(t))/2$. The $g$ derivatives hold $t$ and $\\kappa$ fixed.",
+      "id": "symmetric-logarithmic-derivative",
+      "lean_fragment": "/-- Coupling derivative at fixed observation time. -/\nnoncomputable def SaleemNoisyCurvature.derivG\n    (ρ : ℝ → ℝ → Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ) (g t : ℝ) :\n    Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ :=\n  Matrix.of fun a b => deriv (fun g' => ρ g' t a b) g\n\n/-- The Hermitian symmetric logarithmic derivative condition. -/\ndef SaleemNoisyCurvature.IsSLD\n    (ρ dρ L : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ) : Prop :=\n  L.IsHermitian ∧ dρ = (1 / 2 : ℂ) • (ρ * L + L * ρ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n-\\partial_g^2 C(\\rho_g(t)) \\le F_Q(g,t)=\\operatorname{Re}\\operatorname{Tr}\\bigl(\\rho_g(t)L^2\\bigr)\n$$\nfor every Hermitian symmetric logarithmic derivative $L$ of $\\rho_g(t)$ with respect to $g$ at fixed $t$? Here $C$ is Wootters concurrence.",
+      "id": "signed-curvature-bound",
+      "lean_fragment": "        ∀ L : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ,\n          IsSLD (ρ g t) (derivG ρ g t) L →\n            -(deriv (deriv fun g' => concurrence (ρ g' t)) g) ≤ (ρ g t * L * L).trace.re",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-50a91a4e9db3fe880c277a3ac8df5701c43333bc",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean statement specifies the universal comparison under Eq. (41) at coupling points where concurrence is locally twice continuously differentiable. The separately cited TrureTuring result gives a smooth mixed-state refutation of that comparison.",
+      "credit": "Zain H. Saleem, Anil Shaji, Anjala M Babu, Da-Wei Luo, Quinn Langfitt, Ting Yu, and Stephen K. Gray conjecture the comparison and compute particular noisy examples in arXiv:2504.13729v4, §§IV.A–B. TrureTuring supplies the fixed refutation in SaleemNoisyCurvatureRefutation.result at 60e05b8f00446405fcf3d4251896a4c004852ef7.",
+      "motivation": "An upper bound on signed concurrence curvature would link dynamically generated entanglement to quantum metrological sensitivity for two qubits with a common amplitude-damping rate.",
+      "statement": "Let $\\rho_0$ be any two-qubit density matrix independent of the real coupling $g$. For any common damping rate $\\kappa>0$, let $\\rho_g(t)$ evolve from $\\rho_0$ by Eq. (41) with the flip-flop Hamiltonian of Eq. (21) at $\\eta_{xy}=1$ and the jump operators in Appendix B.\n\nFor every $t>0$ and every $g\\in\\mathbb{R}$ at which $g'\\mapsto C(\\rho_{g'}(t))$ is twice continuously differentiable on some neighborhood of that coupling, does the signed curvature of entanglement satisfy\n$$\n-\\partial_g^2 C(\\rho_g(t)) \\le F_Q(g,t)=\\operatorname{Re}\\operatorname{Tr}\\bigl(\\rho_g(t)L^2\\bigr)\n$$\nfor every Hermitian symmetric logarithmic derivative $L$ of $\\rho_g(t)$ with respect to $g$ at fixed $t$? Here $C$ is Wootters concurrence.",
+      "title": "Saleem et al.’s entanglement-curvature conjecture for two qubits with amplitude damping"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 命题明确了公式 (41) 下的全称比较，适用于并发度关于耦合在邻域内二阶连续可微的点。TrureTuring 的固定声明给出了光滑混态反例。",
+      "credit": "Zain H. Saleem、Anil Shaji、Anjala M Babu、Da-Wei Luo、Quinn Langfitt、Ting Yu 和 Stephen K. Gray 在 arXiv:2504.13729v4 第 IV 节计算有噪特例并提出全称比较。固定提交 60e05b8f00446405fcf3d4251896a4c004852ef7 的 SaleemNoisyCurvatureRefutation.result 记录 TrureTuring 的否证。",
+      "motivation": "在共用振幅阻尼率的双量子比特系统中，若带符号的并发度曲率以量子费舍尔信息为上界，便会把动态生成的纠缠与量子计量灵敏度联系起来。",
+      "statement": "设 $\\rho_0$ 是任意与实耦合参数 $g$ 无关的双量子比特密度矩阵。对任意公共衰减率 $\\kappa>0$，令 $\\rho_g(t)$ 从 $\\rho_0$ 出发按公式 (41) 演化，采用公式 (21) 中取 $\\eta_{xy}=1$ 的翻转交换哈密顿量，以及附录 B 的跃迁算符。\n\n取任意 $t>0$ 和 $g\\in\\mathbb{R}$，使得 $g'\\mapsto C(\\rho_{g'}(t))$ 在 $g$ 的某个邻域内二阶连续可微。是否对每个固定 $t$ 时 $\\rho_g(t)$ 关于 $g$ 的厄米对称对数导数 $L$，都有\n$$\n-\\partial_g^2 C(\\rho_g(t)) \\le F_Q(g,t)=\\operatorname{Re}\\operatorname{Tr}\\bigl(\\rho_g(t)L^2\\bigr)\n$$\n这里的 $C$ 是 Wootters 并发度，左端为带符号的纠缠曲率。",
+      "title": "Saleem 等人的双量子比特振幅阻尼纠缠曲率猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-043442-F533-saleem-two-qubit-amplitude-damping-curvature-bound",
+  "review_scope": {
+    "boundary_cases": "The initial time is used to set the initial datum. Rates and observation times of zero lie outside the comparison. Pure and rank-deficient initial matrices are allowed. At a nondifferentiable concurrence point the local C² hypothesis fails. If the SLD is nonunique, changes on the zero-eigenvalue block of the state have no effect on the trace.",
+    "correspondence": {
+      "conclusion": "For every admissible tuple, the negative second coupling derivative of concurrence is at most the real trace of the state times the square of the Hermitian SLD. The sign and order are the ones in Eq. (7) and the §IV.B conjecture.",
+      "correspondence": "Target.lean lines 7–68 implement the README definitions. Its lines 73–80 bind the density, damping, observation time, trajectories, real coupling and Hermitian SLD, then compare the signed scalar derivative and real trace in the frozen display.",
+      "definitions": "The target uses the same initial density at every coupling, the exchange Hamiltonian of Eq. (21) at unit coefficient and Eq. (41) with the two Appendix B jumps. Section II gives spin-flip concurrence, signed coupling curvature, and SLD quantum Fisher information.",
+      "hypotheses": "The initial matrix is positive semidefinite of trace one, the shared rate and observation time are positive, and the entrywise trajectory equation uses the common initial state. At the observation coupling the concurrence is locally C² and the comparison is conditional on a Hermitian solution of the SLD equation.",
+      "reviewer": "site-review-lvTHw4K0drBOvI77HBFlyWF__9mqp2G4FS4eWIgM0_8",
+      "scope": "The target records the universal inequality component of §IV.B for the literal Eq. (41) and Appendix B model. The phrase “with equality at specific points” accompanies equality examples in Eqs. (44), (48)–(49) without specifying a separate universal saturation condition. The all-probe comparison is the claim refuted by TrureTuring.",
+      "source_statement": "The last paragraph of §IV.B on p. 9 of arXiv:2504.13729v4 conjectures CoE ≤ QFI in all cases with decay. The frozen README fixes the universal comparison for the two-qubit GKSL model specified in §IV."
+    },
+    "dependencies": "The target imports Mathlib for matrices, polynomial roots and real differentiation. The source uses Eq. (21), Eq. (41), Appendix B, and Section II including Eqs. (3) and (7). The separate solution imports the fixed TrureTuring file and refers to its claim and result.",
+    "domains": "The matrices have complex entries and rows and columns indexed by two bits. The coupling and time coordinates are real. The derivative in time is expressed entrywise on the real line and the physical observations use positive time. A constant finite-dimensional linear generator admits an extension of the evolution to real time.",
+    "nonvacuity": "The pinned TrureTuring result exhibits a smooth case with initial matrix diag(1,11,3,1)/16, rate log 2, time 1, and coupling π/4, together with an admissible Hermitian SLD. That instance has signed curvature 1 and SLD QFI 8/15.",
+    "preparer": "site-publication-50a91a4e9db3fe880c277a3ac8df5701c43333bc",
+    "reviewer": "site-review-lvTHw4K0drBOvI77HBFlyWF__9mqp2G4FS4eWIgM0_8",
+    "source_sha256": "664e9e0c9216a935077ff28b64224e7d7c3ba4dbecf2f3e3a12d92fada8a1675",
+    "target_digest": "a505cf3ddccb705cfbf02632bc7579cd910fe46c51b5f79cd09f948a3cae4bf9"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Zain H. Saleem",
+      "Anil Shaji",
+      "Anjala M Babu",
+      "Da-Wei Luo",
+      "Quinn Langfitt",
+      "Ting Yu",
+      "Stephen K. Gray"
+    ],
+    "locator": "arXiv:2504.13729v4, §IV.B, p. 9, last paragraph in the right column, continued on p. 10. This target records the universal inequality in “in all cases we conjecture that CoE ≤ QFI with equality at specific points.”",
+    "path": "README.md",
+    "prior_credit": "Saleem et al. pose the universal inequality in §IV.B and compute QFI and concurrence for two specific initial-state choices in §§IV.A–B. TrureTuring refutes the universal inequality for the literal Eq. (41) and Appendix B jump convention in D5.S3.Quantum.Information.SaleemNoisyCurvatureRefutation.result at 60e05b8f00446405fcf3d4251896a4c004852ef7. Its smooth mixed-state counterexample has CoE = 1 and QFI = 8/15.",
+    "revision": "50a91a4e9db3fe880c277a3ac8df5701c43333bc",
+    "sha256": "664e9e0c9216a935077ff28b64224e7d7c3ba4dbecf2f3e3a12d92fada8a1675"
+  },
+  "source_digest": "664e9e0c9216a935077ff28b64224e7d7c3ba4dbecf2f3e3a12d92fada8a1675",
+  "sources": {
+    "README.md": {
+      "sha256": "664e9e0c9216a935077ff28b64224e7d7c3ba4dbecf2f3e3a12d92fada8a1675"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix Complex\nopen scoped ComplexOrder\n\n/-- Two-qubit density matrices in the computational basis. -/\ndef SaleemNoisyCurvature.IsDensity (ρ : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ) : Prop :=\n  ρ.PosSemidef ∧ ρ.trace = 1\n\n/-- The one-qubit jump in Appendix B, sending `|0⟩` to `|1⟩` and `|1⟩` to zero. -/\nnoncomputable def SaleemNoisyCurvature.sigmaMinus : Matrix (Fin 2) (Fin 2) ℂ :=\n  !![0, 0; 1, 0]\n\nnoncomputable def SaleemNoisyCurvature.jump1 : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ :=\n  Matrix.kroneckerMap (· * ·) SaleemNoisyCurvature.sigmaMinus (1 : Matrix (Fin 2) (Fin 2) ℂ)\n\nnoncomputable def SaleemNoisyCurvature.jump2 : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ :=\n  Matrix.kroneckerMap (· * ·) (1 : Matrix (Fin 2) (Fin 2) ℂ) SaleemNoisyCurvature.sigmaMinus\n\n/-- The flip-flop Hamiltonian of Eq. (21) at unit exchange coefficient. -/\nnoncomputable def SaleemNoisyCurvature.hamiltonian (g : ℝ) :\n    Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ :=\n  fun a b =>\n    if (a = (0, 1) ∧ b = (1, 0)) ∨ (a = (1, 0) ∧ b = (0, 1)) then (g : ℂ) else 0\n\nnoncomputable def SaleemNoisyCurvature.dissipator\n    (O ρ : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ) :\n    Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ :=\n  O * ρ * Oᴴ - (1 / 2 : ℂ) • (Oᴴ * O * ρ + ρ * (Oᴴ * O))\n\n/-- The GKSL generator of Eq. (41) with identical damping on the two qubits. -/\nnoncomputable def SaleemNoisyCurvature.generator (g κ : ℝ)\n    (ρ : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ) :\n    Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ :=\n  (-I) • (SaleemNoisyCurvature.hamiltonian g * ρ - ρ * SaleemNoisyCurvature.hamiltonian g) +\n    (κ : ℂ) • (SaleemNoisyCurvature.dissipator SaleemNoisyCurvature.jump1 ρ +\n      SaleemNoisyCurvature.dissipator SaleemNoisyCurvature.jump2 ρ)\n\n/-- Entrywise time evolution with the same initial density matrix at every coupling. -/\ndef SaleemNoisyCurvature.IsTrajectory\n    (ρ₀ : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ) (κ : ℝ)\n    (ρ : ℝ → ℝ → Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ) : Prop :=\n  (∀ g, ρ g 0 = ρ₀) ∧\n    ∀ g t a b, HasDerivAt (fun s => ρ g s a b)\n      (SaleemNoisyCurvature.generator g κ (ρ g t) a b) t\n\nnoncomputable def SaleemNoisyCurvature.sigmaYY : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ :=\n  Matrix.kroneckerMap (· * ·) (!![0, -I; I, 0] : Matrix (Fin 2) (Fin 2) ℂ) !![0, -I; I, 0]\n\n/-- Wootters concurrence using the spin-flip product, with roots counted with multiplicity. -/\nnoncomputable def SaleemNoisyCurvature.concurrence\n    (ρ : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ) : ℝ :=\n  let eigenvalueRoots :=\n    ((ρ * SaleemNoisyCurvature.sigmaYY * ρ.map star *\n      SaleemNoisyCurvature.sigmaYY).charpoly.roots.map (fun z => Real.sqrt z.re)).sort (· ≥ ·)\n  max 0 (eigenvalueRoots.getD 0 0 - eigenvalueRoots.getD 1 0 -\n    eigenvalueRoots.getD 2 0 - eigenvalueRoots.getD 3 0)\n\n/-- Coupling derivative at fixed observation time. -/\nnoncomputable def SaleemNoisyCurvature.derivG\n    (ρ : ℝ → ℝ → Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ) (g t : ℝ) :\n    Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ :=\n  Matrix.of fun a b => deriv (fun g' => ρ g' t a b) g\n\n/-- The Hermitian symmetric logarithmic derivative condition. -/\ndef SaleemNoisyCurvature.IsSLD\n    (ρ dρ L : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ) : Prop :=\n  L.IsHermitian ∧ dρ = (1 / 2 : ℂ) • (ρ * L + L * ρ)\n\nopen SaleemNoisyCurvature (IsDensity IsTrajectory concurrence derivG IsSLD)\n\n/-- The universal inequality conjectured on p. 9 of arXiv:2504.13729v4. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (ρ₀ : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ) (κ t : ℝ)\n    (ρ : ℝ → ℝ → Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ),\n    IsDensity ρ₀ → 0 < κ → 0 < t → IsTrajectory ρ₀ κ ρ →\n      ∀ g : ℝ, ContDiffAt ℝ 2 (fun g' => concurrence (ρ g' t)) g →\n        ∀ L : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ,\n          IsSLD (ρ g t) (derivG ρ g t) L →\n            -(deriv (deriv fun g' => concurrence (ρ g' t)) g) ≤ (ρ g t * L * L).trace.re\n",
+    "state": "preparing",
+    "target_digest": "a505cf3ddccb705cfbf02632bc7579cd910fe46c51b5f79cd09f948a3cae4bf9"
+  },
+  "target_id": "proposition"
+}
