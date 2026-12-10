@@ -9,5 +9,39 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-043442-F533-saleem-two-qubit-amplitude-damping-curvature-bound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $\\rho_0$ be any two-qubit density matrix independent of the real coupling $g$. For any common damping rate $\\kappa>0$, let $\\rho_g(t)$ evolve from $\\rho_0$ by Eq. (41) with the flip-flop Hamiltonian of Eq. (21) at $\\eta_{xy}=1$ and the jump operators in Appendix B.\n\nFor every $t>0$ and every $g\\in\\mathbb{R}$ at which $g'\\mapsto C(\\rho_{g'}(t))$ is twice continuously differentiable on some neighborhood of that coupling, does the signed curvature of entanglement satisfy\n$$\n-\\partial_g^2 C(\\rho_g(t)) \\le F_Q(g,t)=\\operatorname{Re}\\operatorname{Tr}\\bigl(\\rho_g(t)L^2\\bigr)\n$$\nfor every Hermitian symmetric logarithmic derivative $L$ of $\\rho_g(t)$ with respect to $g$ at fixed $t$? Here $C$ is Wootters concurrence.",
+          "title": "Saleem et al.’s entanglement-curvature conjecture for two qubits with amplitude damping",
+          "value": "The inequality would extend a link between dynamically generated entanglement and metrological sensitivity from the pure lossless setting to arbitrary initial probes under identical amplitude damping."
+        },
+        "zh": {
+          "statement": "设 $\\rho_0$ 是任意与实耦合参数 $g$ 无关的双量子比特密度矩阵。对任意公共衰减率 $\\kappa>0$，令 $\\rho_g(t)$ 从 $\\rho_0$ 出发按公式 (41) 演化，采用公式 (21) 中取 $\\eta_{xy}=1$ 的翻转交换哈密顿量，以及附录 B 的跃迁算符。\n\n取任意 $t>0$ 和 $g\\in\\mathbb{R}$，使得 $g'\\mapsto C(\\rho_{g'}(t))$ 在 $g$ 的某个邻域内二阶连续可微。是否对每个固定 $t$ 时 $\\rho_g(t)$ 关于 $g$ 的厄米对称对数导数 $L$，都有\n$$\n-\\partial_g^2 C(\\rho_g(t)) \\le F_Q(g,t)=\\operatorname{Re}\\operatorname{Tr}\\bigl(\\rho_g(t)L^2\\bigr)\n$$\n这里的 $C$ 是 Wootters 并发度，左端为带符号的纠缠曲率。",
+          "title": "Saleem 等人的双量子比特振幅阻尼纠缠曲率猜想",
+          "value": "若该不等式成立，动态生成的纠缠与计量灵敏度之间的这一关系即可从纯态无损情形推广到相同振幅阻尼下的任意初始探针。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Zain H. Saleem",
+          "Anil Shaji",
+          "Anjala M Babu",
+          "Da-Wei Luo",
+          "Quinn Langfitt",
+          "Ting Yu",
+          "Stephen K. Gray"
+        ],
+        "locator": "arXiv:2504.13729v4, §IV.B, p. 9, last paragraph in the right column, continued on p. 10. This target records the universal inequality in “in all cases we conjecture that CoE ≤ QFI with equality at specific points.”",
+        "path": "README.md",
+        "prior_credit": "Saleem et al. pose the universal inequality in §IV.B and compute QFI and concurrence for two specific initial-state choices in §§IV.A–B. TrureTuring refutes the universal inequality for the literal Eq. (41) and Appendix B jump convention in D5.S3.Quantum.Information.SaleemNoisyCurvatureRefutation.result at 60e05b8f00446405fcf3d4251896a4c004852ef7. Its smooth mixed-state counterexample has CoE = 1 and QFI = 8/15.",
+        "revision": "50a91a4e9db3fe880c277a3ac8df5701c43333bc",
+        "sha256": "664e9e0c9216a935077ff28b64224e7d7c3ba4dbecf2f3e3a12d92fada8a1675"
+      },
+      "state": "preparing",
+      "target_digest": "a505cf3ddccb705cfbf02632bc7579cd910fe46c51b5f79cd09f948a3cae4bf9"
+    }
+  }
 }
